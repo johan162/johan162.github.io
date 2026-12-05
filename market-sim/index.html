@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EduMatcher — a living stock market you can study</title>
-<meta name="description" content="EduMatcher is a market microstructure simulator: one command starts a complete stock market — 300 symbols, an index, a market maker and 100 AI traders — that you can watch from every angle, backed by thorough documentation that explains what you see.">
+<title>MarketSim — a living stock market you can study</title>
+<meta name="description" content="MarketSim is a market microstructure simulator: one command starts a complete stock market — 300 symbols, an index, a market maker and 100 AI traders — that you can watch from every angle, backed by thorough documentation that explains what you see.">
 <meta name="theme-color" content="#020c1b">
-<meta property="og:title" content="EduMatcher — a living stock market you can study">
-<meta property="og:description" content="EduMatcher is a market microstructure simulator: one command starts a complete stock market — 300 symbols, an index, a market maker and 100 AI traders — that you can watch from every angle, backed by thorough documentation that explains what you see.">
+<meta property="og:title" content="MarketSim — a living stock market you can study">
+<meta property="og:description" content="MarketSim is a market microstructure simulator: one command starts a complete stock market — 300 symbols, an index, a market maker and 100 AI traders — that you can watch from every angle, backed by thorough documentation that explains what you see.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -32,12 +32,12 @@
 <div class="ticker-tape" aria-hidden="true" title="Illustrative data — not a market feed"><div class="track" id="tape"></div></div>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="index.html" aria-label="EduMatcher home">
+    <a class="brand" href="index.html" aria-label="MarketSim home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5"/>
         <rect x="5" y="19" width="6" height="2.6" rx="1" fill="#00e676"/><rect x="7" y="14.5" width="4" height="2.6" rx="1" fill="#00e676" opacity=".7"/><rect x="9" y="10" width="2" height="2.6" rx="1" fill="#00e676" opacity=".45"/>
         <rect x="21" y="19" width="6" height="2.6" rx="1" fill="#ff3d5a"/><rect x="21" y="14.5" width="4" height="2.6" rx="1" fill="#ff3d5a" opacity=".7"/><rect x="21" y="10" width="2" height="2.6" rx="1" fill="#ff3d5a" opacity=".45"/>
         <circle cx="16" cy="16" r="2.4" fill="#00d4ff"/></svg>
-      <span>EDU<em>MATCHER</em></span>
+      <span>MARKET<em>SIM</em></span>
     </a>
     <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="nav" aria-label="Main">
@@ -61,7 +61,7 @@
   <canvas class="net" aria-hidden="true"></canvas>
   <div class="wrap grid-hero">
     <div>
-      <div class="eyebrow">Market microstructure simulator · v0.86.2</div>
+      <div class="eyebrow">Market microstructure simulator · v0.87.0</div>
       <h1 class="display">A simulated stock market.<br><span class="accent">One command.</span></h1>
       <p class="sub">One line starts a complete simulated market: 300 symbols, the EDU50 index, a market maker and 100 AI traders, trading through real auctions, news and rumours. Watch prices form, spreads breathe and books refill from every angle, then read exactly why it happens.</p>
       <div class="btn-row">
@@ -71,6 +71,7 @@
         <a class="btn ghost" href="https://github.com/johan162/EduMatcher" rel="noopener">★ Source on GitHub</a>
       </div>
       <div class="cmd" role="group" aria-label="Install command"><span class="prompt">$</span><code id="hero-cmd">curl -fsSL https://raw.githubusercontent.com/johan162/EduMatcher/main/deployment/curl/install.sh | bash -s -- --sim</code><button class="copy" data-copy="#hero-cmd">copy</button></div>
+      <p class="muted small">100 AI traders by default. To choose a supported count from 100 to 300 in steps of 50, add an option such as <code>--num-traders300</code>. Full-week capacity and retention validation is still in progress.</p>
       <div class="hero-meta"><span>Docker or Podman</span><span>Running in minutes</span><span>MIT licensed</span><span>Real exchange underneath</span></div>
     </div>
 
@@ -253,16 +254,16 @@
   <div class="intro-book rv">
     <a class="cover" href="download.html#intro"><img src="assets/img/covers/exchange-intro.jpg" alt="Cover of Exchange Concepts: An Introduction" loading="lazy" width="720" height="1019"></a>
     <div>
-      <div class="eyebrow gold">Also in the library · not about EduMatcher</div>
+      <div class="eyebrow gold">Also in the library · not about MarketSim</div>
       <h2 class="display">Exchange Concepts: An Introduction</h2>
       <p class="lede">A general introduction to how financial exchanges work: order books, matching, auctions, risk, clearing and market data. It is written for readers who are not finance experts — software developers included — and explains the ideas every exchange is built on, whichever software runs it.</p>
       <ul class="checks">
-        <li><b>General, not product-specific:</b> it does not document EduMatcher. Read it before the guide books, or alongside them whenever a market term stops you.</li>
+        <li><b>General, not product-specific:</b> it does not document MarketSim. Read it before the guide books, or alongside them whenever a market term stops you.</li>
         <li><b>46 chapters in four parts:</b> markets and participants; orders, matching and the trading day; risk, clearing and compliance; technology and market ecology.</li>
         <li><b>Real-world grounding:</b> a tour of real exchanges, historic notes and cautionary tales such as Knight Capital.</li>
       </ul>
       <div class="chips" style="margin:16px 0 4px"><span class="chip gold">Edition 2.0.4</span><span class="chip">PDF · EPUB · by part</span><span class="chip">quizzes included</span></div>
-      <p class="small muted">The edition number follows its own scheme and is independent of the EduMatcher version (v0.86.2).</p>
+      <p class="small muted">The edition number follows its own scheme and is independent of the MarketSim version (v0.87.0).</p>
       <div class="btn-row" style="margin-top:18px"><a class="btn primary" href="download.html#intro">Download the book</a><a class="btn ghost" href="docs/how-exchange-works/">Read the online edition</a></div>
     </div>
   </div>
@@ -280,7 +281,7 @@
     </div>
     <div class="diagram rv" data-hl>
       <svg viewBox="0 0 1100 540" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg">
-  <title id="arch-t">EduMatcher process architecture</title>
+  <title id="arch-t">MarketSim process architecture</title>
   <desc id="arch-d">Clients connect through ALF, BALF and API gateways to the matching engine. The engine publishes every event on a ZeroMQ bus read by internal services and by external dissemination gateways.</desc>
 
   <!-- column captions -->
@@ -485,8 +486,8 @@
     <div class="rv">
       <div class="eyebrow">Honest numbers</div>
       <h2 class="display">Fast <span class="accent">for Python.</span><br>Open about the rest.</h2>
-      <p class="lede">EduMatcher does not try to match NYSE or LSE. It was measured, though — with price-collar and circuit-breaker checks switched on, because those are what a real engine pays for.</p>
-      <div class="callout warn" style="margin-top:22px"><b>Why Python?</b> Because a matching engine you can read in an afternoon teaches more than one you cannot. Production venues use C++, Java or hardware and are orders of magnitude faster; EduMatcher trades raw speed for clarity — and keeps the architecture honest.</div>
+      <p class="lede">MarketSim does not try to match NYSE or LSE. It was measured, though — with price-collar and circuit-breaker checks switched on, because those are what a real engine pays for.</p>
+      <div class="callout warn" style="margin-top:22px"><b>Why Python?</b> Because a matching engine you can read in an afternoon teaches more than one you cannot. Production venues use C++, Java or hardware and are orders of magnitude faster; MarketSim trades raw speed for clarity — and keeps the architecture honest.</div>
     </div>
     <div class="rv d1">
       <div class="card flat">
@@ -506,7 +507,7 @@
 <section class="section">
   <div class="wrap">
     <div class="cta rv">
-      <div class="eyebrow">Version 0.86.2 · MIT licensed</div>
+      <div class="eyebrow">Version 0.87.0 · MIT licensed</div>
       <h2 class="display">Start your own market<br><span class="accent">in the next five minutes</span></h2>
       <p class="lede" style="margin-bottom:28px">One command: 300 symbols, 100 AI traders and every view open in your browser. Watch it, trade in it, then read why it moves.</p>
       <div class="btn-row"><a class="btn primary" href="docs/books/ai-traders/part-1-start-here/020-ten-minute-start/">Ten-minute start</a><a class="btn ghost" href="download.html">Download</a><a class="btn ghost" href="https://github.com/johan162/EduMatcher" rel="noopener">★ Star on GitHub</a></div>
@@ -519,9 +520,9 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="index.html"><span>EDU<em>MATCHER</em></span></a>
+        <a class="brand" href="index.html"><span>MARKET<em>SIM</em></span></a>
         <p class="blurb" style="margin-top:14px">A complete, multi-process exchange in Python — built so you can read it, run it, break it and learn from it.</p>
-        <div class="chips" style="margin-top:14px"><span class="chip">v0.86.2</span><span class="chip">MIT licence</span><span class="chip">Python 3.13+</span></div>
+        <div class="chips" style="margin-top:14px"><span class="chip">v0.87.0</span><span class="chip">MIT licence</span><span class="chip">Python 3.13+</span></div>
       </div>
       <div><h4>Explore</h4><ul>
         <li><a href="platform.html">The platform</a></li><li><a href="apps.html">Applications</a></li><li><a href="learn.html">Learn</a></li><li><a href="docs.html">Documentation</a></li></ul></div>
@@ -530,8 +531,8 @@
       <div><h4>Project</h4><ul>
         <li><a href="https://github.com/johan162/EduMatcher" rel="noopener">Source on GitHub</a></li><li><a href="https://github.com/johan162/EduMatcher/issues" rel="noopener">Issues</a></li><li><a href="https://github.com/johan162/EduMatcher/releases" rel="noopener">Releases</a></li><li><a href="https://github.com/johan162/EduMatcher/blob/main/CHANGELOG.md" rel="noopener">Changelog</a></li></ul></div>
     </div>
-    <p class="warn-strip"><b>Not for real trading.</b> EduMatcher is for teaching and experimenting in a controlled environment. Never use it for real financial transactions. Market data on this site's decorative tickers and charts is illustrative.</p>
-    <div class="legal"><span>© 2026 Johan Persson · MIT licence</span><span>Grokking trading, one order at a time.</span></div>
+    <p class="warn-strip"><b>Not for real trading.</b> MarketSim is for teaching and experimenting in a controlled environment. Never use it for real financial transactions. Market data on this site's decorative tickers and charts is illustrative.</p>
+    <div class="legal"><span>© 2026 Johan Persson · MIT licence</span><span>Grokking trading, one order at a time with MarketSim.</span></div>
   </div>
 </footer>
 <script src="assets/js/site.js" defer></script>
