@@ -9611,6 +9611,12 @@ for the formal grammar and validation rules, see
 <td>Marks the deployment as a simulation</td>
 </tr>
 <tr>
+<td><code>time_scale</code></td>
+<td style="text-align: right;">No</td>
+<td>Engine (compiled in)</td>
+<td>Sim time runs this many times faster than the wall clock; divides the circuit-breaker durations</td>
+</tr>
+<tr>
 <td><code>auction_indicative_interval_sec</code></td>
 <td style="text-align: right;">No</td>
 <td>Engine</td>
@@ -9737,7 +9743,7 @@ section.</p>
 <tr>
 <td><code>pm-engine</code></td>
 <td><code>engine/config_loader.py</code></td>
-<td><code>symbols</code>, <code>participants</code>, <code>participant_defaults</code>, <code>sessions_enabled</code>, <code>enforce_collars</code>, <code>enforce_circuit_breakers</code>, <code>require_mm_seed_quotes</code>, <code>simulation</code>, <code>auction_indicative_interval_sec</code>, <code>engine_tuning</code>, <code>mm_obligation_defaults</code>, <code>risk_controls</code>, <code>circuit_breaker_defaults</code>, <code>market_maker_combos</code>, <code>schedule</code>, <code>locale</code>, <code>indices</code></td>
+<td><code>symbols</code>, <code>participants</code>, <code>participant_defaults</code>, <code>sessions_enabled</code>, <code>enforce_collars</code>, <code>enforce_circuit_breakers</code>, <code>require_mm_seed_quotes</code>, <code>simulation</code>, <code>time_scale</code>, <code>auction_indicative_interval_sec</code>, <code>engine_tuning</code>, <code>mm_obligation_defaults</code>, <code>risk_controls</code>, <code>circuit_breaker_defaults</code>, <code>market_maker_combos</code>, <code>schedule</code>, <code>locale</code>, <code>indices</code></td>
 <td>Symbol universe, allowed order-entry gateways, session/collar/order-limit/circuit-breaker policy, runtime tuning, MM obligations, startup combo seeds, session schedule, and index definitions</td>
 </tr>
 <tr>
@@ -11246,7 +11252,10 @@ its <code>level</code>, or <code>risk_controls.default_level</code> — see
 <a href="#risk-controls-and-collars">Risk Controls and Collars</a>), the engine derives
 the collar's static-band <code>reference_price</code> at startup as follows:</p>
 <ol>
-<li>Persisted <code>&lt;DATA_DIR&gt;/book_stats.json</code> values are restored first (see
+<li>If <code>book_stats.json</code> holds the symbol's <code>collar</code> reference, saved on the
+   same business day (a restart during the day), that reference is used: the
+   day's band stays where it was.</li>
+<li>Otherwise, persisted <code>&lt;DATA_DIR&gt;/book_stats.json</code> values are restored first (see
   <a href="../../../operator-setup/part-2-configure/010-the-configuration-workflow/#startup-and-persistence-order">Startup and Persistence Order</a>). If the
    symbol has a persisted <code>last_buy_price</code>, it is used.</li>
 <li>Otherwise, if the symbol has a persisted <code>last_sell_price</code>, it is used.</li>
@@ -11262,6 +11271,9 @@ the collar tracks the most recently known trading price instead of a
 config value that may go stale as the session progresses. This uses the same
 resolved last-buy/last-sell prices that seed the order book itself, so the
 collar reference and the book's displayed last prices never disagree.</p>
+<p>From then on the reference moves only at the close: the transition to
+<code>CLOSED</code> sets it to the day's last trade price, the next day's reference,
+and publishes the new band as <code>risk.band.&lt;SYM&gt;</code>.</p>
 <p>Orders for unknown symbols are rejected with:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>Symbol not configured: UNKNOWN
 </code></pre></div>
@@ -11984,6 +11996,14 @@ Ranges use mathematical interval notation: <code>(a, b)</code> is open (exclusiv
 <td><code>false</code></td>
 <td><code>true</code>, <code>false</code></td>
 <td>This deployment is a simulation. The engine behaves the same and announces the value in <code>system.startup</code> (every audit trail records it); <code>pm-sim-scenarios</code> refuses a configuration without <code>true</code></td>
+</tr>
+<tr>
+<td><code>time_scale</code></td>
+<td>int</td>
+<td style="text-align: right;">No</td>
+<td><code>1</code></td>
+<td><code>&gt;= 1</code></td>
+<td>Simulated time runs this many times faster than the wall clock (the container's <code>EM_SPEED</code>). Compiling divides every circuit-breaker duration by it (integer division): each level's <code>halt_duration_ns</code>, <code>reference_window_ns</code>, <code>reopening.random_end_max_ns</code> and each expansion's <code>min_duration_ns</code>; a <code>null</code> halt stays <code>null</code>. Above <code>1</code> it needs <code>simulation: true</code> (<code>S136</code>). <code>pm-config-deploy --time-scale</code> replaces it</td>
 </tr>
 <tr>
 <td><code>locale</code></td>
