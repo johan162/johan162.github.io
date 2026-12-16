@@ -67,7 +67,7 @@
   </div>
 </section>
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#approach">Approach</a><a href="#classroom">The market</a><a href="#paths">Learning paths</a><a href="#engine">Order book</a><a href="#library">Library</a><a href="#intro">Intro book</a><a href="#training">Training</a><a href="#decks">Slide decks</a><a href="#experiments">Experiments</a>
+  <a href="#approach">Approach</a><a href="#classroom">The market</a><a href="#paths">Learning paths</a><a href="#engine">Order book</a><a href="#library">Library</a><a href="#intro">Intro book</a><a href="#miquiz">miquiz</a><a href="#training">Training</a><a href="#decks">Slide decks</a><a href="#experiments">Experiments</a>
 </div></nav>
 
 <section class="section" id="approach">
@@ -212,12 +212,38 @@
         <li><b>Real-world grounding:</b> a tour of real exchanges, historic notes and cautionary tales such as Knight Capital.</li>
       </ul>
       <div class="chips" style="margin:16px 0 4px"><span class="chip gold">Edition 2.0.5</span><span class="chip">PDF · EPUB · by part</span><span class="chip">quizzes included</span></div>
-      <p class="small muted">The edition number follows its own scheme and is independent of the MarketSim version (v0.90.2).</p>
+      <p class="small muted">The edition number follows its own scheme and is independent of the MarketSim version (v0.92.0).</p>
       <div class="btn-row" style="margin-top:18px"><a class="btn primary" href="download.html#intro">Download the book</a><a class="btn ghost" href="docs/how-exchange-works/">Read the online edition</a></div>
     </div>
   </div>
 </div>
 
+</section>
+
+<section class="section" id="miquiz">
+  <div class="wrap">
+    <div class="intro-book miquiz-book rv">
+      <div class="miquiz-art">
+        <a class="cover" href="#miquiz-downloads"><img src="assets/img/covers/miquiz-handbook.jpg" alt="The miquiz Handbook cover" loading="lazy" width="720" height="1019"></a>
+        <img class="miquiz-diploma" src="assets/img/shots/miquiz-diploma.webp" alt="Example miquiz certificate in the dark theme" loading="lazy" width="832" height="648">
+      </div>
+      <div>
+        <div class="eyebrow">Practice and assessment</div>
+        <h2 class="display">Meet miquiz</h2>
+        <p class="lede">The Market Infrastructure Quiz is a standalone web app for practice and real exams based on <i>Exchange Concepts: An Introduction</i>.</p>
+        <div class="callout warn"><b>NOTE:</b> The supplied answer file, <i>answers.json.gpg</i>, is encrypted. The decryption key needed to load the answers into <i>miquiz</i> is available on request only to accredited teachers with a verified official affiliation to a college or university.</div>
+        <ul class="checks">
+          <li><b>For students:</b> browser-based exams with autosave, results and links back to the book; certificates for passed real exams.</li>
+          <li><b>For teachers:</b> manage students, groups, question banks and exam profiles, with statistics and reports.</li>
+          <li><b>For classrooms:</b> run it locally or on a classroom network, independently of the exchange simulator.</li>
+        </ul>
+        <p><b>Install miquiz with Docker or Podman</b></p>
+        <div class="cmd" role="group" aria-label="Install miquiz"><span class="prompt">$</span><code id="miquiz-cmd">curl -fsSL https://raw.githubusercontent.com/johan162/EduMatcher/HEAD/miquiz/deploy/install.sh | bash</code><button class="copy" data-copy="#miquiz-cmd">copy</button></div>
+        <p id="miquiz-downloads" style="margin-top:24px"><b>Download the miquiz Handbook</b><br><span class="small muted">Installation, course administration and guides for teachers and students.</span></p>
+        <div class="fmt"><a href="downloads/miquiz/miquiz-handbook_a4-0.4.1.pdf" download title="The miquiz Handbook — A4 PDF · 4 MB">A4 PDF</a><a href="downloads/miquiz/miquiz-handbook_b5-0.4.1.pdf" download title="The miquiz Handbook — B5 PDF · 4 MB">B5 PDF</a><a href="downloads/miquiz/miquiz-handbook_dark_a4-0.4.1.pdf" download title="The miquiz Handbook — A4 dark · 4 MB">A4 dark</a><a href="downloads/miquiz/miquiz-handbook_dark_b5-0.4.1.pdf" download title="The miquiz Handbook — B5 dark · 4 MB">B5 dark</a><a href="downloads/miquiz/miquiz-handbook-0.4.1.epub" download title="The miquiz Handbook — EPUB · 3.6 MB">EPUB</a><a href="downloads/miquiz/miquiz-handbook-bundle-0.4.1.zip" download title="The miquiz Handbook — PDF bundle · 13.6 MB">PDF bundle</a></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="section band" id="training">
@@ -250,7 +276,8 @@
       <h2 class="display">Slide decks</h2>
       <p class="lede">Presentations for lectures and workshops — an introduction to MarketSim, the full training course and topic decks for each protocol and tool. Available as PDF; editable PPTX sources live in the repository.</p>
     </div>
-    <div class="filelist rv" style="max-width:820px;margin-inline:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 14px"><a class="file" href="docs/presentations/developer/msg-generator.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg><span class="nm">MSG Generator</span><span class="sz">461.4 KB</span></a>
+    <div class="filelist rv" style="max-width:820px;margin-inline:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 14px"><a class="file" href="docs/presentations/developer/ZeroMQ-lessons-learned.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg><span class="nm">Zeromq Lessons Learned</span><span class="sz">514.6 KB</span></a>
+<a class="file" href="docs/presentations/developer/msg-generator.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg><span class="nm">MSG Generator</span><span class="sz">461.4 KB</span></a>
 <a class="file" href="docs/presentations/finance/combo-orders.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg><span class="nm">Combo Orders</span><span class="sz">1.9 MB</span></a>
 <a class="file" href="docs/presentations/finance/implied-orders.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg><span class="nm">Implied Orders</span><span class="sz">478.4 KB</span></a>
 <a class="file" href="docs/presentations/introduction-to-edumatcher.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg><span class="nm">Introduction To EduMatcher</span><span class="sz">3.3 MB</span></a>
@@ -283,7 +310,7 @@
       <div>
         <a class="brand" href="index.html"><span>MARKET<em>SIM</em></span></a>
         <p class="blurb" style="margin-top:14px">A complete, multi-process exchange in Python — built so you can read it, run it, break it and learn from it.</p>
-        <div class="chips" style="margin-top:14px"><span class="chip">v0.90.2</span><span class="chip">MIT licence</span><span class="chip">Python 3.13+</span></div>
+        <div class="chips" style="margin-top:14px"><span class="chip">v0.92.0</span><span class="chip">MIT licence</span><span class="chip">Python 3.13+</span></div>
       </div>
       <div><h4>Explore</h4><ul>
         <li><a href="platform.html">The platform</a></li><li><a href="apps.html">Applications</a></li><li><a href="learn.html">Learn</a></li><li><a href="docs.html">Documentation</a></li></ul></div>
