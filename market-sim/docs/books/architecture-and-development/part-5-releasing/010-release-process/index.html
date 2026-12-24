@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../../assets/docs-site.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -5620,6 +5620,34 @@ localStorage.setItem(k,JSON.stringify({index:d?1:0,color:{media:d?"(prefers-colo
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../protocols-and-clients/part-4-writing-clients/050-the-mcp-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The MCP Server: AI Agents as Clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6622,7 +6650,7 @@ localStorage.setItem(k,JSON.stringify({index:d?1:0,color:{media:d?"(prefers-colo
   <a href="#summary-to-make-a-release-step-by-step" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Summary: To make a release, step-by-step
+        Summary: to make a release, step-by-step
       
     </span>
   </a>
@@ -6633,7 +6661,7 @@ localStorage.setItem(k,JSON.stringify({index:d?1:0,color:{media:d?"(prefers-colo
   <a href="#appendix-the-release-scripts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Appendix: The release scripts
+        Appendix: the release scripts
       
     </span>
   </a>
@@ -9036,7 +9064,7 @@ lets the installer pin a whole system with a single number.</p>
 <p>Each image is built <strong>natively</strong> on both architectures rather than emulated,
 then the two are joined into one manifest list. A user on Intel and a user on
 Apple Silicon pull the same tag and each gets the right binary.</p>
-<p>The nine published images are:</p>
+<p>The ten published images are:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ghcr.io/johan162/edumatcher                 the exchange, all pm-* processes
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ghcr.io/johan162/edumatcher-ai-sim          the AI-trader simulation runner
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>ghcr.io/johan162/edumatcher-terminal-gui    TapeDeck (pm-terminal)
@@ -9046,12 +9074,13 @@ Apple Silicon pull the same tag and each gets the right binary.</p>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>ghcr.io/johan162/edumatcher-book-gui        the order-book viewer
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>ghcr.io/johan162/edumatcher-dash-gui        the Operator Dashboard
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>ghcr.io/johan162/edumatcher-clearing-gui    the Clearing client
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>ghcr.io/johan162/edumatcher-audit-gui       the Audit review client
 </code></pre></div>
 <p><code>latest</code> is only moved for an exact <code>vMAJOR.MINOR.PATCH</code> tag, so a pre-release
-never becomes what a new user gets by default — the same rule the PyPI workflow
+never becomes what a new user gets by default: the same rule the PyPI workflow
 uses to choose between PyPI and TestPyPI.</p>
 <h3 id="publishing-by-hand">Publishing by hand<a class="headerlink" href="#publishing-by-hand" title="Permanent link">&para;</a></h3>
-<p><code>make ghcr-push</code> in <code>deployment/docker/</code> builds the eight images other than
+<p><code>make ghcr-push</code> in <code>deployment/docker/</code> builds the nine images other than
 <code>edumatcher-ai-sim</code> from your checkout and pushes them, for when the workflow cannot run:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GITHUB_USER</span><span class="o">=</span>&lt;you&gt;<span class="w"> </span><span class="nv">GHCR_TOKEN</span><span class="o">=</span>&lt;token<span class="w"> </span>with<span class="w"> </span>write:packages&gt;
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>make<span class="w"> </span>ghcr-push<span class="w">                              </span><span class="c1"># all eight, tagged :dev</span>
@@ -9059,7 +9088,7 @@ uses to choose between PyPI and TestPyPI.</p>
 </code></pre></div>
 <p>It builds only for the architecture you are on. Pushing a single-architecture
 image over a release tag replaces the manifest list, and users on the other
-architecture then get "no matching manifest" — which you will not notice,
+architecture then get "no matching manifest", which you will not notice,
 because your own machine keeps working. That is why a release-looking tag needs
 <code>FORCE=1</code> and why <code>latest</code> is never moved unless asked.</p>
 <h2 id="developer-release-checklist">Developer release checklist<a class="headerlink" href="#developer-release-checklist" title="Permanent link">&para;</a></h2>
@@ -9127,7 +9156,7 @@ git switch main &amp;&amp; git pull --ff-only
 ./scripts/mkghrelease.sh
 ```
 </code></pre></div>
-<p>If the image workflow fails, the GitHub release still exists — only the
+<p>If the image workflow fails, the GitHub release still exists; only the
    images are missing. Re-run just that part:
    <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>gh<span class="w"> </span>run<span class="w"> </span>view<span class="w"> </span>&lt;run-id&gt;<span class="w"> </span>--log-failed
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span>publish-images.yml<span class="w"> </span>-f<span class="w"> </span><span class="nv">tag</span><span class="o">=</span>vX.Y.Z
@@ -9135,7 +9164,7 @@ git switch main &amp;&amp; git pull --ff-only
 <h3 id="after-the-release">After the release<a class="headerlink" href="#after-the-release" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Verify the one-line install as a stranger would.</strong> First <strong>stop any stack
-   you already have running</strong> — the released deployment and the source-built one
+   you already have running</strong>; the released deployment and the source-built one
    use the same container names and host ports, so an install started beside a
    running stack silently attaches to it and verifies nothing:</li>
 </ol>
@@ -9156,13 +9185,13 @@ git switch main &amp;&amp; git pull --ff-only
 <p class="admonition-title">Where releases usually go wrong</p>
 <p>Two failures are quiet rather than loud. An image built from PyPI instead
 of the checkout looks like a successful build but ships the <em>previous</em>
-release — step 5's image-workflow log should show <code>Installing local wheel</code>
+release: step 5's image-workflow log should show <code>Installing local wheel</code>
 (the line the Dockerfile prints when it finds a wheel staged by the build,
 rather than installing from PyPI). And private GHCR packages fail only for
-other people, never for the maintainer who is already authenticated —
+other people, never for the maintainer who is already authenticated:
 step 6, done as a stranger with no credentials, is what catches that.</p>
 </div>
-<h2 id="summary-to-make-a-release-step-by-step">Summary: To make a release, step-by-step<a class="headerlink" href="#summary-to-make-a-release-step-by-step" title="Permanent link">&para;</a></h2>
+<h2 id="summary-to-make-a-release-step-by-step">Summary: to make a release, step-by-step<a class="headerlink" href="#summary-to-make-a-release-step-by-step" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># 1. Bump version in pyproject.toml</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>poetry<span class="w"> </span>version<span class="w"> </span><span class="m">0</span>.3.2
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
@@ -9180,7 +9209,7 @@ step 6, done as a stranger with no credentials, is what catches that.</p>
 <a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="c1"># 5. Commit release-ready changes on develop, then preview release actions</span>
 <a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="nv">GITHUB_USER</span><span class="o">=</span>&lt;your-gh-user&gt;<span class="w"> </span>./scripts/mkrelease.sh<span class="w"> </span>patch<span class="w"> </span>--dry-run
 <a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>
-<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="c1"># 6. Execute the local release flow (squash merge develop -&gt; main, tag, push, sync back)</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="c1"># 6. Execute the local release flow (merge develop -&gt; main, tag, push, fast-forward develop)</span>
 <a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="nv">GITHUB_USER</span><span class="o">=</span>&lt;your-gh-user&gt;<span class="w"> </span>./scripts/mkrelease.sh<span class="w"> </span>patch
 <a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>
 <a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="c1"># 7. After CI is green on main, create the GitHub release from main</span>
@@ -9188,7 +9217,7 @@ step 6, done as a stranger with no credentials, is what catches that.</p>
 <a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>./scripts/mkghrelease.sh
 </code></pre></div>
 <hr />
-<h2 id="appendix-the-release-scripts">Appendix: The release scripts<a class="headerlink" href="#appendix-the-release-scripts" title="Permanent link">&para;</a></h2>
+<h2 id="appendix-the-release-scripts">Appendix: the release scripts<a class="headerlink" href="#appendix-the-release-scripts" title="Permanent link">&para;</a></h2>
 <h2 id="what-mkbldsh-does">What <code>mkbld.sh</code> does<a class="headerlink" href="#what-mkbldsh-does" title="Permanent link">&para;</a></h2>
 <p><code>mkbld.sh</code> is the build gate before release scripts. It currently:</p>
 <ol>
@@ -9196,7 +9225,7 @@ step 6, done as a stranger with no credentials, is what catches that.</p>
 <li>runs <code>black</code>, <code>flake8</code>, <code>mypy</code> (and <code>pyright</code> if available)</li>
 <li>runs <code>npm install</code>, <code>npm run typecheck</code>, <code>npm run lint</code>, and <code>npm test</code> for each
    app in <code>web-apps/</code>, with up to three apps in parallel</li>
-<li>runs pytyest tests with coverage threshold <strong>80%</strong></li>
+<li>runs pytest tests with coverage threshold <strong>85%</strong></li>
 <li>updates coverage badge when <code>coverage.xml</code> changed</li>
 <li>builds and verifies Python packages</li>
 <li>builds all documentations, user-guide PDF+EPUB, doc-site, training bundles, etc </li>
@@ -9218,11 +9247,18 @@ step 6, done as a stranger with no credentials, is what catches that.</p>
 <p>During execution, <code>mkrelease.sh</code> will:</p>
 <ol>
 <li>validate repo state and changelog/version/tag preconditions</li>
-<li>squash-merge <code>develop</code> into <code>main</code> and create <code>v&lt;version&gt;</code> tag</li>
-<li>push <code>main</code> and the tag</li>
-<li>merge <code>main</code> back into <code>develop</code> and push <code>develop</code></li>
-<li>wait for GitHub Actions completion with <code>gh run watch --exit-status</code></li>
+<li>stop if <code>develop</code> has no commits that <code>origin/main</code> lacks</li>
+<li>merge <code>develop</code> into <code>main</code> with <code>--no-ff</code> (commit <code>release: &lt;version&gt;</code>)
+   and tag that commit <code>v&lt;version&gt;</code>; the tag message is the version's
+   <code>CHANGELOG.md</code> section</li>
+<li>push <code>main</code> and the tag in one atomic push</li>
+<li>fast-forward <code>develop</code> to <code>main</code> and push it, so both branches are the
+   same commit and GitHub shows 0 ahead / 0 behind</li>
 </ol>
+<p>Never commit directly to <code>main</code>. Such a commit is released without having
+been on <code>develop</code> or through <code>mkbld.sh</code>, and if it touches what <code>develop</code>
+changed, the release merge stops in a conflict on <code>main</code>.
+6. wait for GitHub Actions completion with <code>gh run watch --exit-status</code></p>
 <h3 id="what-mkghreleasesh-expects">What <code>mkghrelease.sh</code> expects<a class="headerlink" href="#what-mkghreleasesh-expects" title="Permanent link">&para;</a></h3>
 <p>The script is designed around this model:</p>
 <ul>
@@ -9241,7 +9277,7 @@ step 6, done as a stranger with no credentials, is what catches that.</p>
 <code>CHANGELOG.md</code>.</p>
 <h2 id="common-pitfalls-for-new-developers">Common pitfalls for new developers<a class="headerlink" href="#common-pitfalls-for-new-developers" title="Permanent link">&para;</a></h2>
 <h3 id="forgetting-which-data-directory-is-live">Forgetting which data directory is live<a class="headerlink" href="#forgetting-which-data-directory-is-live" title="Permanent link">&para;</a></h3>
-<p>In a source checkout, <code>src/data/</code> — not <code>~/.local/share/edumatcher/</code> — is the
+<p>In a source checkout, <code>src/data/</code>, not <code>~/.local/share/edumatcher/</code>, is the
 data directory every local process reads and writes. A "compiled config is
 intact but was compiled against a different configuration schema" error from
 a local service, or a <code>pm-config-deploy</code> you ran that doesn't seem to take
@@ -9249,7 +9285,7 @@ effect, is almost always this. See
 <a href="../../part-4-developing/010-development-practice/#where-your-data-directory-actually-is">Where your data directory actually is</a>
 above.</p>
 <h3 id="starting-clients-before-the-engine">Starting clients before the engine<a class="headerlink" href="#starting-clients-before-the-engine" title="Permanent link">&para;</a></h3>
-<p>A client may start first — ZeroMQ connects as soon as the engine binds — but
+<p>A client may start first (ZeroMQ connects as soon as the engine binds), but
 every command it sends before then is refused at once (<code>ENGINE_UNAVAILABLE</code>),
 because PUSH sockets fail fast rather than queue. Start <code>pm-engine</code> first, as
 <code>pm-opctl-cli start</code> does.</p>
